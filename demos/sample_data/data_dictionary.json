@@ -1,0 +1,83 @@
+{
+  "tables": {
+    "customer_engagement": {
+      "description": "Customer engagement metrics tracking customer interactions and satisfaction",
+      "fields": {
+        "customer_id": {
+          "type": "string",
+          "description": "Unique identifier for each customer",
+          "primary_key": true
+        },
+        "engagement_date": {
+          "type": "date",
+          "description": "Date of the engagement event"
+        },
+        "engagement_type": {
+          "type": "string",
+          "description": "Type of engagement: 'email', 'phone', 'chat', 'in-person', 'social_media'",
+          "allowed_values": ["email", "phone", "chat", "in-person", "social_media"]
+        },
+        "satisfaction_score": {
+          "type": "float",
+          "description": "Customer satisfaction rating from 1.0 to 5.0",
+          "range": [1.0, 5.0]
+        },
+        "interaction_duration_minutes": {
+          "type": "integer",
+          "description": "Duration of the interaction in minutes"
+        },
+        "resolution_status": {
+          "type": "string",
+          "description": "Whether the customer's issue was resolved: 'resolved', 'pending', 'escalated'",
+          "allowed_values": ["resolved", "pending", "escalated"]
+        },
+        "product_category": {
+          "type": "string",
+          "description": "Product category discussed during engagement"
+        }
+      }
+    },
+    "customer_metrics": {
+      "description": "Aggregated customer metrics for reporting and analysis",
+      "fields": {
+        "month": {
+          "type": "string",
+          "description": "Month in YYYY-MM format"
+        },
+        "total_engagements": {
+          "type": "integer",
+          "description": "Total number of customer engagements in the month"
+        },
+        "avg_satisfaction": {
+          "type": "float",
+          "description": "Average satisfaction score for the month"
+        },
+        "resolution_rate": {
+          "type": "float",
+          "description": "Percentage of engagements resolved (0.0 to 1.0)"
+        },
+        "avg_duration": {
+          "type": "float",
+          "description": "Average interaction duration in minutes"
+        }
+      }
+    }
+  },
+  "relationships": {
+    "customer_engagement_to_metrics": {
+      "description": "customer_engagement metrics are aggregated into customer_metrics by month",
+      "type": "aggregation"
+    }
+  },
+  "business_rules": {
+    "satisfaction_threshold": {
+      "description": "Satisfaction scores below 3.0 are considered low and require follow-up",
+      "value": 3.0
+    },
+    "resolution_target": {
+      "description": "Target resolution rate is 85% or higher",
+      "value": 0.85
+    }
+  }
+}
+
